@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Islamic Marriage Certificate - Zabir & Arfi</title>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Scheherazade+New:wght@400;700&family=Aref+Ruqaa:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Amiri', serif;
+            background: linear-gradient(135deg, #f8f6f0 0%, #f0e6d2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .certificate {
+            width: 650px;
+            max-width: 100%;
+            background: #fefcf8;
+            border: 8px solid #c9a961;
+            border-radius: 15px;
+            position: relative;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+            overflow: hidden;
+        }
+
+        .certificate::before {
+            content: '';
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            right: 20px;
+            bottom: 20px;
+            border: 3px solid #2c5530;
+            border-radius: 12px;
+            pointer-events: none;
+        }
+
+        .geometric-pattern {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: 
+                repeating-linear-gradient(45deg, transparent, transparent 10px, rgba(201, 169, 97, 0.03) 10px, rgba(201, 169, 97, 0.03) 20px),
+                repeating-linear-gradient(-45deg, transparent, transparent 10px, rgba(44, 85, 48, 0.02) 10px, rgba(44, 85, 48, 0.02) 20px);
+            pointer-events: none;
+        }
+
+        .islamic-border {
+            position: absolute;
+            top: 35px;
+            left: 35px;
+            right: 35px;
+            bottom: 35px;
+            border: 2px solid rgba(201, 169, 97, 0.3);
+            border-radius: 8px;
+            background: 
+                radial-gradient(circle at 25% 25%, rgba(201, 169, 97, 0.1) 2px, transparent 2px),
+                radial-gradient(circle at 75% 75%, rgba(44, 85, 48, 0.1) 2px, transparent 2px);
+            background-size: 30px 30px;
+            pointer-events: none;
+        }
+
+        .content {
+            padding: 50px 60px 40px 60px;
+            position: relative;
+            z-index: 2;
+            text-align: center;
+        }
+
+        .bismillah {
+            font-family: 'Scheherazade New', serif;
+            font-size: 22px;
+            color: #2c5530;
+            margin-bottom: 15px;
+            font-weight: 700;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+            direction: rtl;
+        }
+
+        .header {
+            margin-bottom: 40px;
+        }
+
+        .title {
+            font-family: 'Aref Ruqaa', serif;
+            font-size: 40px;
+            font-weight: 700;
+            color: #2c5530;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .subtitle {
+            font-size: 16px;
+            color: #c9a961;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+        }
+
+        .arabic-subtitle {
+            font-family: 'Scheherazade New', serif;
+            font-size: 18px;
+            color: #2c5530;
+            direction: rtl;
+            margin-bottom: 15px;
+        }
+
+        .decorative-line {
+            width: 250px;
+            height: 3px;
+            background: linear-gradient(to right, transparent, #c9a961, #2c5530, #c9a961, transparent);
+            margin: 25px auto;
+            position: relative;
+        }
+
+        .decorative-line::before,
+        .decorative-line::after {
+            content: '❋';
+            position: absolute;
+            top: -8px;
+            color: #c9a961;
+            font-size: 16px;
+        }
+
+        .decorative-line::before {
+            left: -15px;
+        }
+
+        .decorative-line::after {
+            right: -15px;
+        }
+
+        .main-text {
+            font-size: 18px;
+            color: #2c5530;
+            margin-bottom: 20px;
+            line-height: 1.6;
+            font-weight: 600;
+        }
+
+        .quran-verse {
+            font-family: 'Scheherazade New', serif;
+            font-size: 16px;
+            color: #c9a961;
+            font-style: italic;
+            margin: 20px 0;
+            padding: 15px;
+            background: rgba(201, 169, 97, 0.05);
+            border-left: 4px solid #c9a961;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .names-section {
+            margin: 30px 0;
+            padding: 25px;
+            background: linear-gradient(135deg, rgba(201, 169, 97, 0.08) 0%, rgba(44, 85, 48, 0.05) 100%);
+            border-radius: 12px;
+            border: 2px solid rgba(201, 169, 97, 0.3);
+            position: relative;
+        }
+
+        .names-section::before {
+            content: '✦';
+            position: absolute;
+            top: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #fefcf8;
+            color: #c9a961;
+            font-size: 20px;
+            padding: 0 15px;
+        }
+
+        .names {
+            font-family: 'Aref Ruqaa', serif;
+            font-size: 36px;
+            font-weight: 700;
+            color: #c9a961;
+            margin: 15px 0;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .and-text {
+            font-size: 22px;
+            color: #2c5530;
+            margin: 0 20px;
+            font-style: italic;
+            font-weight: 600;
+        }
+
+        .details-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+            margin: 30px 0;
+            text-align: left;
+        }
+
+        .detail-item {
+            border-bottom: 3px solid #c9a961;
+            padding-bottom: 12px;
+            position: relative;
+        }
+
+        .detail-item::after {
+            content: '';
+            position: absolute;
+            bottom: -3px;
+            left: 0;
+            width: 30px;
+            height: 3px;
+            background: #2c5530;
+        }
+
+        .detail-label {
+            font-size: 16px;
+            color: #2c5530;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+        }
+
+        .detail-value {
+            font-size: 20px;
+            color: #333;
+            min-height: 30px;
+            font-weight: 600;
+        }
+
+        .islamic-text {
+            font-family: 'Scheherazade New', serif;
+            font-size: 16px;
+            color: #2c5530;
+            margin: 20px 0;
+            font-style: italic;
+        }
+
+        .signatures {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            margin-top: 40px;
+        }
+
+        .signature-line {
+            text-align: center;
+        }
+
+        .signature-space {
+            border-bottom: 3px solid #2c5530;
+            height: 60px;
+            margin-bottom: 15px;
+            position: relative;
+        }
+
+        .signature-space::after {
+            content: '';
+            position: absolute;
+            bottom: -3px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 20px;
+            height: 3px;
+            background: #c9a961;
+        }
+
+        .signature-label {
+            font-size: 18px;
+            color: #2c5530;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .seal {
+            width: 100px;
+            height: 100px;
+            border: 3px solid #c9a961;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: radial-gradient(circle, #fefcf8 0%, #f5f0e6 100%);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+            position: relative;
+            margin: 30px auto 0;
+        }
+
+        .seal::before {
+            content: '';
+            position: absolute;
+            top: 8px;
+            left: 8px;
+            right: 8px;
+            bottom: 8px;
+            border: 2px solid #2c5530;
+            border-radius: 50%;
+        }
+
+        .seal-text {
+            font-size: 12px;
+            color: #2c5530;
+            font-weight: 700;
+            text-align: center;
+            line-height: 1.2;
+            z-index: 1;
+        }
+
+        .corner-ornament {
+            position: absolute;
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(45deg, #c9a961, #2c5530);
+            opacity: 0.15;
+        }
+
+        .corner-ornament.top-left {
+            top: 45px;
+            left: 45px;
+            clip-path: polygon(0 0, 100% 0, 0 100%);
+        }
+
+        .corner-ornament.top-right {
+            top: 45px;
+            right: 45px;
+            clip-path: polygon(100% 0, 100% 100%, 0 0);
+        }
+
+        .corner-ornament.bottom-left {
+            bottom: 45px;
+            left: 45px;
+            clip-path: polygon(0 0, 100% 100%, 0 100%);
+        }
+
+        .corner-ornament.bottom-right {
+            bottom: 45px;
+            right: 45px;
+            clip-path: polygon(100% 0, 100% 100%, 0 100%);
+        }
+
+        @media (max-width: 768px) {
+            .content {
+                padding: 40px 30px;
+            }
+            
+            .title {
+                font-size: 32px;
+            }
+            
+            .names {
+                font-size: 28px;
+            }
+            
+            .details-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            
+            .signatures {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="certificate">
+        <div class="geometric-pattern"></div>
+        <div class="islamic-border"></div>
+        <div class="corner-ornament top-left"></div>
+        <div class="corner-ornament top-right"></div>
+        <div class="corner-ornament bottom-left"></div>
+        <div class="corner-ornament bottom-right"></div>
+        
+        <div class="content">
+            <div class="bismillah">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيم</div>
+            
+            <div class="header">
+                <h1 class="title">Certificate of Nikah</h1>
+                <div class="subtitle">Islamic Marriage Contract</div>
+                <div class="arabic-subtitle">شهادة النكاح</div>
+                <div class="decorative-line"></div>
+            </div>
+
+            <div class="quran-verse">
+                "And among His signs is that He created for you mates from among yourselves, that you may dwell in tranquility with them, and He has put love and mercy between your hearts." - Quran 30:21
+            </div>
+
+            <div class="main-text">
+                This is to certify that by the grace of Allah (SWT), the following individuals have entered into the sacred bond of Nikah according to Islamic law and tradition
+            </div>
+
+            <div class="names-section">
+                <div style="display: flex; align-items: center; justify-content: center; flex-wrap: wrap;">
+                    <span class="names">Zabir</span>
+                    <span class="and-text">and</span>
+                    <span class="names">Arfi</span>
+                </div>
+            </div>
+
+            <div class="islamic-text">
+                "May Allah bless this union and grant them happiness, prosperity, and righteousness in this life and the hereafter. Ameen."
+            </div>
+
+            <div class="details-grid">
+                <div class="detail-item">
+                    <div class="detail-label">Date of Nikah</div>
+                    <div class="detail-value">Groom left on seen again</div>
+                </div>
+                <div class="detail-item">
+                    <div class="detail-label">Place of Nikah</div>
+                    <div class="detail-value">Instagram</div>
+                </div>
+                <div class="detail-item">
+                    <div class="detail-label">Mahr (Dower)</div>
+                    <div class="detail-value">Kisses </div>
+                </div>
+                <div class="detail-item">
+                    <div class="detail-label">Imam/Officiant</div>
+                    <div class="detail-value">Shadin Hugur</div>
+                </div>
+                <div class="detail-item">
+                    <div class="detail-label">Witness 1</div>
+                    <div class="detail-value">Wasi</div>
+                </div>
+                <div class="detail-item">
+                    <div class="detail-label">Witness 2</div>
+                    <div class="detail-value">Farah</div>
+                </div>
+            </div>
+
+            <div class="signatures">
+                <div class="signature-line">
+                    <div class="signature-space" style="height:110px; margin-bottom:10px; display:flex; align-items:flex-end; justify-content:center;">
+                        <img src="https://i.ibb.co.com/S75w6M2H/PRECIOUS-SIGN.png" alt="Bride Signature" style="max-height:100px; max-width:300px; object-fit:contain; display:block;">
+                    </div>
+                    <div class="signature-label">Bride (Arfi)</div>
+                </div>
+                <div class="signature-line">
+                    <div class="signature-space" style="height:110px; margin-bottom:10px; display:flex; align-items:flex-end; justify-content:center;">
+                        <img src="https://i.ibb.co.com/Wvbsm6R0/ZABIR-S-SIGN.png" alt="Groom Signature" style="max-height:80px; max-width:220px; object-fit:contain; display:block;">
+                    </div>
+                    <div class="signature-label">Groom (Zabir)</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="seal">
+            <div class="seal-text">
+                OFFICIAL<br>
+                NIKAH<br>
+                SEAL
+            </div>
+        </div>
+    </div>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'97f9b74287a62055',t:'MTc1Nzk1NTk5OS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
